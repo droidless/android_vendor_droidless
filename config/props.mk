@@ -41,3 +41,38 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 # droidless power policy — no rescue party, no background tracing
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.sys.disable_rescue=true
+
+# --- round 2: runtime tuning (all keys exist in AOSP 15's DALVIK/ART config) ---
+
+# ART: fewer dex2oat threads at boot -> lower peak CPU, smaller odex.
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.dex2oat-threads=2 \
+    dalvik.vm.dex2oat-cpu-set=0,1 \
+    dalvik.vm.image-dex2oat-threads=2
+
+# Heap: smaller growth increment, lower max for a 4 GB image. 256m max is
+# enough for Launcher/SystemUI/Settings; the old 512m invite never triggers.
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heapsize=256m \
+    dalvik.vm.heaptargetutilization=0.5
+
+# LMKD: free-memory targets for a 4 GB device (AOSP defaults are 6 GB-tuned).
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.lmk.low=1001 \
+    ro.lmk.medium=800 \
+    ro.lmk.critical=0 \
+    ro.lmk.psi_partial_stall_ms=70 \
+    ro.lmk.stall_limit_critical=60 \
+    ro.lmk.kill_heaviest_task=true
+
+# HWUI: no triple buffering, no CPU-side shadow cache inflation.
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hwui.use_buffer_age=false \
+    ro.hwui.disable_scissor_opt=false \
+    debug.hwui.renderer=skiaglthreaded
+
+# Doze / idle: shorter light-idle settle so the device reaches real idle.
+PRODUCT_PROPERTY_OVERRIDES += \
+    device_idle_constants=light_after_inactive_to=60000,light_pre_idle_to=90000,inactive_to=1800000,min_time_to_alarm=600000

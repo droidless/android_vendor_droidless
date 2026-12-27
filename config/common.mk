@@ -24,3 +24,18 @@ include vendor/droidless/config/props.mk
 
 # Extra build helpers
 include vendor/droidless/config/build_helpers.mk
+
+# --- round 2: ART / dexpreopt for the apps that are actually on screen ---
+# speed-profile for the four hot system apps; everything else stays quicken
+# (image-dex2oat-filter=quicken is set in device/droidless/droidless_base.mk),
+# so boot is cheap and the launcher/SystemUI draw path stays AOT-compiled.
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    SystemUI \
+    Settings \
+    Launcher3 \
+    InputDevices
+
+# Smaller system image: strip java debug info everywhere (already true for
+# target but be explicit), and stop generating a debug ART build.
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+SYSTEM_OPTIMIZE_JAVA := true

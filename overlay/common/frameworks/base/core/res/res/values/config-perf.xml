@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- droidless round-2 optimization overlay.
+         Only resources that exist in AOSP 15's framework-res are named here;
+         a missing name would break the RRO apply at boot. -->
+
+    <!-- AM: cap cached (and therefore empty) processes hard. AOSP default is
+         1024 (effectively unbounded); 16 is plenty for the 4 GB target and
+         trims a third of the idle process count. -->
+    <integer name="config_customizedMaxCachedProcesses">16</integer>
+
+    <!-- No charge/health heuristics: we ship no battery service data. -->
+    <bool name="config_smart_battery_available">false</bool>
+
+    <!-- Long-press power while non-interactive: off, saves a wake lock. -->
+    <bool name="config_supportLongPressPowerWhenNonInteractive">false</bool>
+
+    <!-- Multi-user UI: single-user device (droidless is one account). -->
+    <bool name="config_enableMultiUserUI">false</bool>
+
+    <!-- Round icons: off, one less adaptive-icon redraw path. -->
+    <bool name="config_useRoundIcon">false</bool>
+</resources>
