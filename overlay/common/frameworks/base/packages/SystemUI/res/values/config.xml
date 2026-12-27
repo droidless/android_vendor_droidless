@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- droidless: ArrowOS parity (SystemUI resource defaults).
+         Knobs exist natively in AOSP 15; only the default is changed. -->
+    <bool name="config_smart_replies_in_notifications_requires_targeting_p">false</bool>
+</resources>

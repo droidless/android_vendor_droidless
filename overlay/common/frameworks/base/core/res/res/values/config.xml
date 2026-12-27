@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- droidless vendor overlay — ArrowOS feature defaults adapted to AOSP 15.
+         Every knob here already exists natively in AOSP 15; we only change
+         the default. Nothing new is invented. -->
+
+    <!-- ArrowOS: auto power modes (doze / app standby) on by default -->
+    <bool name="config_enableAutoPowerModes">true</bool>
+
+    <!-- ArrowOS: night mode defaults to dark (2 = yes) -->
+    <integer name="config_defaultNightMode">2</integer>
+
+    <!-- ArrowOS: round icon mask for launcher -->
+    <bool name="config_useRoundIcon">true</bool>
+
+    <!-- ArrowOS: smart battery hints -->
+    <bool name="config_smart_battery_available">true</bool>
+
+    <!-- ArrowOS: swipe-up gesture setting exposed -->
+    <bool name="config_swipe_up_gesture_setting_available">true</bool>
+
+    <!-- ArrowOS: mic / camera privacy toggles -->
+    <bool name="config_supportsMicToggle">true</bool>
+    <bool name="config_supportsCamToggle">true</bool>
+
+    <!-- ArrowOS: long-press power -> global actions from non-interactive -->
+    <bool name="config_supportLongPressPowerWhenNonInteractive">true</bool>
+
+    <!-- ArrowOS: multi-user UI (kept small — droidless is single-user by default) -->
+    <bool name="config_enableMultiUserUI">true</bool>
+
+    <!-- ArrowOS: button text not all-caps -->
+    <bool name="config_buttonTextAllCaps">false</bool>
+
+    <!-- ArrowOS: QR code scanner on lock screen -->
+    <bool name="config_enableQrCodeScannerOnLockScreen">true</bool>
+
+    <!-- ArrowOS: screenshot chord timeout -->
+    <integer name="config_screenshotChordKeyTimeout">50</integer>
+
+    <!-- ArrowOS: performant auth default -->
+    <bool name="config_performantAuthDefault">true</bool>
+
+    <!-- droidless: cached process ceiling kept low for a minimal image
+         (AOSP default 32; ArrowOS bumps to 48 — we stay at AOSP's 32) -->
+</resources>

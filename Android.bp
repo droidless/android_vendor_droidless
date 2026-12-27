@@ -1,0 +1,5 @@
+prebuilt_etc {
+    name: "droidless-build-info",
+    src: "droidless-build-info.txt",
+    sub_dir: "droidless",
+}
