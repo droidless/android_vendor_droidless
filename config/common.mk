@@ -39,3 +39,10 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
 # target but be explicit), and stop generating a debug ART build.
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 SYSTEM_OPTIMIZE_JAVA := true
+
+# --- round 3: Cuttlefish debloat hook ---
+# The common layer cannot know whether the target is Cuttlefish; the product
+# makefile filters its own PRODUCT_COPY_FILES (seriallogging.rc,
+# init.product.rc) and writes the round-3 props. Nothing to do here beyond
+# keeping the tracing gate off for every droidless target.
+PRODUCT_PROPERTY_OVERRIDES += persist.traced.enable=0

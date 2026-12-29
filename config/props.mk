@@ -76,3 +76,19 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Doze / idle: shorter light-idle settle so the device reaches real idle.
 PRODUCT_PROPERTY_OVERRIDES += \
     device_idle_constants=light_after_inactive_to=60000,light_pre_idle_to=90000,inactive_to=1800000,min_time_to_alarm=600000
+
+# --- round 3: Cuttlefish idle-load / telemetry kill ---
+# base_system.mk sets persist.traced.enable=1 after vendor props are read in
+# some inherit orders. Re-assert in PRODUCT_SYSTEM_DEFAULT_PROPERTIES and the
+# overrides list; init.droidless.rc also stops the daemons at late_start.
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.traced.enable=0 \
+    persist.traced_perf.enable=0 \
+    persist.device_config.global_settings.sys_traced=0 \
+    ro.statsd.enable=false \
+    ro.build.version.release=15
+
+# No OTA, no tombstone relay, no serial logcat forwarder on this bench.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.tombstonetransmit.enable=false \
+    persist.sys.seriallogging=0
