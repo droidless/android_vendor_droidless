@@ -45,14 +45,10 @@ SYSTEM_OPTIMIZE_JAVA := true
 # makefile filters its own PRODUCT_COPY_FILES (seriallogging.rc,
 # init.product.rc) and writes the round-3 props. Nothing to do here beyond
 # keeping the tracing gate off for every droidless target.
-PRODUCT_PROPERTY_OVERRIDES += persist.traced.enable=0
+# Tracing gate is set once in device/droidless/droidless_cf_x86_64_phone.mk (product namespace).
 
-# --- round 4: global droidless tuning applied to every target ---
-# Keep the tracing gate off (base_system.mk re-asserts 1 after vendor props).
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.traced.enable=0 \
-    persist.traced_perf.enable=0 \
-    persist.device_config.global_settings.sys_traced=0 \
-    ro.statsd.enable=false
+
+# Round 10: these four system-owned keys are installed once through PRODUCT_PRODUCT_PROPERTIES in device/droidless/droidless_cf_x86_64_phone.mk. Keeping vendor overrides duplicates them in /vendor/build.prop and makes init log four denied
+# property loads at every boot.
 
 # 15 identity + heap tuning are single-sourced in vendor/droidless/config/props.mk.
