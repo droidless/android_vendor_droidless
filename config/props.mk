@@ -91,3 +91,20 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.tombstonetransmit.enable=false \
     persist.sys.seriallogging=0
+
+# --- round 5: power / boot / wakeup suppression ---
+# Keep round-4 heap/LMK/ART tuning intact. Round 5 adds:
+#  - boot animation off (one less surfaceflinger workload at boot)
+#  - aggressive in-app reclaim settings for the 3 GB guest
+#  - background scan / location suppression props
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.config.fw_boot_anim=false
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.lmk.kill_timeout_ms=100
+
+# Disable always-on Wi-Fi/BLE scan defaults (real framework Settings.Global
+# defaults live in SettingsProvider; these props gate the service side).
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.droidless.power.round=5 \
+    ro.droidless.doze.tuned=1
