@@ -44,27 +44,27 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # --- round 2: runtime tuning (all keys exist in AOSP 15's DALVIK/ART config) ---
 
-# ART: fewer dex2oat threads at boot -> lower peak CPU, smaller odex.
+# ART (round 4): one dex2oat thread on the 3 GB guest -> lower peak CPU.
 PRODUCT_PROPERTY_OVERRIDES += \
-    dalvik.vm.dex2oat-threads=2 \
-    dalvik.vm.dex2oat-cpu-set=0,1 \
-    dalvik.vm.image-dex2oat-threads=2
+    dalvik.vm.dex2oat-threads=1 \
+    dalvik.vm.dex2oat-cpu-set=0 \
+    dalvik.vm.image-dex2oat-threads=1
 
-# Heap: smaller growth increment, lower max for a 4 GB image. 256m max is
-# enough for Launcher/SystemUI/Settings; the old 512m invite never triggers.
+# Heap (round 4): 192m max for the 3 GB guest — plenty for
+# Launcher/SystemUI/Settings.
 PRODUCT_PROPERTY_OVERRIDES += \
-    dalvik.vm.heapstartsize=8m \
-    dalvik.vm.heapgrowthlimit=128m \
-    dalvik.vm.heapsize=256m \
-    dalvik.vm.heaptargetutilization=0.5
+    dalvik.vm.heapstartsize=4m \
+    dalvik.vm.heapgrowthlimit=96m \
+    dalvik.vm.heapsize=192m \
+    dalvik.vm.heaptargetutilization=0.4
 
-# LMKD: free-memory targets for a 4 GB device (AOSP defaults are 6 GB-tuned).
+# LMKD (round 4): free-memory targets sized for the 3 GB guest.
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.lmk.low=1001 \
-    ro.lmk.medium=800 \
+    ro.lmk.low=800 \
+    ro.lmk.medium=600 \
     ro.lmk.critical=0 \
-    ro.lmk.psi_partial_stall_ms=70 \
-    ro.lmk.stall_limit_critical=60 \
+    ro.lmk.psi_partial_stall_ms=50 \
+    ro.lmk.stall_limit_critical=40 \
     ro.lmk.kill_heaviest_task=true
 
 # HWUI: no triple buffering, no CPU-side shadow cache inflation.
@@ -85,8 +85,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.traced.enable=0 \
     persist.traced_perf.enable=0 \
     persist.device_config.global_settings.sys_traced=0 \
-    ro.statsd.enable=false \
-    ro.build.version.release=15
+    ro.statsd.enable=false
 
 # No OTA, no tombstone relay, no serial logcat forwarder on this bench.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \

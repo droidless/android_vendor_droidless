@@ -46,3 +46,13 @@ SYSTEM_OPTIMIZE_JAVA := true
 # init.product.rc) and writes the round-3 props. Nothing to do here beyond
 # keeping the tracing gate off for every droidless target.
 PRODUCT_PROPERTY_OVERRIDES += persist.traced.enable=0
+
+# --- round 4: global droidless tuning applied to every target ---
+# Keep the tracing gate off (base_system.mk re-asserts 1 after vendor props).
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.traced.enable=0 \
+    persist.traced_perf.enable=0 \
+    persist.device_config.global_settings.sys_traced=0 \
+    ro.statsd.enable=false
+
+# 15 identity + heap tuning are single-sourced in vendor/droidless/config/props.mk.
