@@ -68,24 +68,18 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.lmk.kill_heaviest_task=true
 
 # HWUI: no triple buffering, no CPU-side shadow cache inflation.
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.hwui.use_buffer_age=false \
-    ro.hwui.disable_scissor_opt=false \
-    debug.hwui.renderer=skiaglthreaded
-
-# Doze / idle: shorter light-idle settle so the device reaches real idle.
-PRODUCT_PROPERTY_OVERRIDES += \
+PRODUCT_PRODUCT_PROPERTIES += \
+    debug.hwui.renderer=skiaglthreaded \
     device_idle_constants=light_after_inactive_to=60000,light_pre_idle_to=90000,inactive_to=1800000,min_time_to_alarm=600000
+# Round 9: ro.hwui.* keys dropped — hwui has no reader for them on AOSP 15 and
+# they were being rejected in /vendor/build.prop anyway.
 
 # --- round 3: Cuttlefish idle-load / telemetry kill ---
 # base_system.mk sets persist.traced.enable=1 after vendor props are read in
 # some inherit orders. Re-assert in PRODUCT_SYSTEM_DEFAULT_PROPERTIES and the
 # overrides list; init.droidless.rc also stops the daemons at late_start.
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.traced.enable=0 \
-    persist.traced_perf.enable=0 \
-    persist.device_config.global_settings.sys_traced=0 \
-    ro.statsd.enable=false
+# Round 9: traced/statsd props live once in device/droidless/droidless_cf_x86_64_phone.mk
+# (PRODUCT_PRODUCT_PROPERTIES); duplicates here broke the build.prop dedupe.
 
 # No OTA, no tombstone relay, no serial logcat forwarder on this bench.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
@@ -103,8 +97,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.lmk.kill_timeout_ms=100
 
-# Disable always-on Wi-Fi/BLE scan defaults (real framework Settings.Global
-# defaults live in SettingsProvider; these props gate the service side).
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.droidless.power.round=5 \
-    ro.droidless.doze.tuned=1
+# Round 9: ro.droidless.* moved to PRODUCT_PRODUCT_PROPERTIES in
+# device/droidless/droidless_cf_x86_64_phone.mk. Values written via
+# PRODUCT_PROPERTY_OVERRIDES land in /vendor/build.prop, which init parses under
+# the vendor context; SELinux rejects ro.* there ("SELinux permission check
+# failed") so getprop returned empty for every ro.droidless.* key in rounds 6-8.
